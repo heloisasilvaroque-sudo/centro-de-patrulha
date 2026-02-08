@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Centro de Patrulha | Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #020617;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-box {
+      background: #0f172a;
+      padding: 40px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 400px;
+      border: 1px solid #1e293b;
+    }
+    h1 {
+      text-align: center;
+      color: #38bdf8;
+    }
+    p {
+      text-align: center;
+      color: #cbd5f5;
+      font-size: 14px;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 6px;
+      border: none;
+    }
+    input {
+      background: #020617;
+      color: #fff;
+      border: 1px solid #1e293b;
+    }
+    button {
+      background: #38bdf8;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .error {
+      color: #f87171;
+      display: none;
+      text-align: center;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-box">
+  <h1>Centro de Patrulha</h1>
+  <p>Acesso restrito a militares autorizados</p>
+
+  <input type="password" id="senha" placeholder="Digite a senha de acesso"/>
+  <button onclick="login()">Entrar</button>
+
+  <div id="erro" class="error">Senha incorreta.</div>
+</div>
+
+<script>
+  function login() {
+    const senhas = {
+      fiscalizacao: "FISCAL-123",
+      administrativo: "ADM-123",
+      contabilidade: "CONT-123"
+    };
+
+    const senhaDigitada = document.getElementById("senha").value;
+
+    for (const nivel in senhas) {
+      if (senhaDigitada === senhas[nivel]) {
+        sessionStorage.setItem("nivel_acesso", nivel);
+        window.location.href = "painel.html";
+        return;
+      }
+    }
+
+    document.getElementById("erro").style.display = "block";
+  }
+</script>
+
+</body>
+</html>

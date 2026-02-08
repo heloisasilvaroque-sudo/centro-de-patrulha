@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Centro de Patrulha | Painel</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+    header {
+      background: #020617;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid #1e293b;
+    }
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px;
+    }
+    .area {
+      display: none;
+      background: #020617;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #1e293b;
+    }
+    h2 {
+      color: #38bdf8;
+    }
+    .logout {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Painel Interno – Centro de Patrulha</h1>
+  <p id="perfil"></p>
+</header>
+
+<section>
+
+  <div id="fiscalizacao" class="area">
+    <h2>Fiscalização</h2>
+    <ul>
+      <li>Lotação</li>
+      <li>Recrutamento</li>
+      <li>CAR</li>
+      <li>Capacitação</li>
+      <li>Admissão</li>
+    </ul>
+  </div>
+
+  <div id="administrativo" class="area">
+    <h2>Administrativo</h2>
+    <ul>
+      <li>Gestão documental</li>
+      <li>Processos internos</li>
+      <li>Comunicação institucional</li>
+    </ul>
+  </div>
+
+  <div id="contabilidade" class="area">
+    <h2>Contabilidade</h2>
+    <ul>
+      <li>Controle financeiro</li>
+      <li>Relatórios internos</li>
+      <li>Registros administrativos</li>
+    </ul>
+  </div>
+
+  <button class="logout" onclick="logout()">Sair do sistema</button>
+
+</section>
+
+<script>
+  const nivel = sessionStorage.getItem("nivel_acesso");
+
+  if (!nivel) {
+    window.location.href = "login.html";
+  }
+
+  document.getElementById("perfil").innerText =
+    "Perfil de acesso: " + nivel.toUpperCase();
+
+  if (nivel === "fiscalizacao") {
+    document.getElementById("fiscalizacao").style.display = "block";
+  }
+  if (nivel === "administrativo") {
+    document.getElementById("administrativo").style.display = "block";
+  }
+  if (nivel === "contabilidade") {
+    document.getElementById("contabilidade").style.display = "block";
+  }
+
+  function logout() {
+    sessionStorage.clear();
+    window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>
